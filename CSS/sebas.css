@@ -9,19 +9,24 @@
     --colorvar: #fff;
     --colorBordes: #DFE0E0;
     --colorBlack: #000000;
+    --FondoPrincipal: 'Roboto Mono', monospace;
 }
 
-/* SELECTOR UNIVERSAL */
-* {
+*, *::before, *::after {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
+    font-family: var(--FondoPrincipal);
+}
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
 body {
     background-color: var(--colorBlack);
     color: var(--colorvar);
-    font-family: Arial, Helvetica, sans-serif;
     padding-top: 110px; /* Espacio para que el header fijo no tape el título */
 }
 
@@ -77,7 +82,6 @@ body {
 
 .titulo-seccion h1 {
     color: var(--colorvar);
-    font-family: Georgia, 'Times New Roman', serif;
     font-size: 2.8em;
     letter-spacing: 2px;
     margin-bottom: 10px;
@@ -85,7 +89,6 @@ body {
 
 .subtitulo-enlace {
     color: var(--colorterciario);
-    font-family: Georgia, 'Times New Roman', serif;
     font-size: 1.25em;
     text-decoration: underline;
     display: inline-block;
@@ -119,7 +122,6 @@ body {
 
 .info-sede h2 {
     color: var(--colorvar);
-    font-family: Georgia, 'Times New Roman', serif;
     font-size: 2.5em;
     margin-bottom: 25px;
     align-self: center;
@@ -139,7 +141,6 @@ body {
 
 .dato-sede p {
     color: var(--colorvar);
-    font-family: Georgia, 'Times New Roman', serif;
     font-size: 1.15em;
     font-weight: bold;
 }
@@ -149,7 +150,6 @@ body {
     background-color: var(--colorterciario);
     color: var(--colorvar);
     text-decoration: none;
-    font-family: 'Arial Black', Impact, sans-serif;
     font-weight: bold;
     font-size: 1.1em;
     padding: 12px 25px;
@@ -192,4 +192,169 @@ body {
 
 .redes-sociales img:hover {
     transform: scale(1.1);
+}
+
+/* ==========================================================
+   MENÚ HAMBURGUESA Y VISTA MÓVIL (FIGMA)
+   ========================================================== */
+.btn-hamburguesa,
+.btn-cerrar {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 85px;
+    }
+
+    .encabezado {
+        padding: 15px 20px;
+    }
+
+    .logo img {
+        width: 145px;
+    }
+
+    /* Botón de 3 rayas azules */
+    .btn-hamburguesa {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 38px;
+        height: 26px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-hamburguesa span {
+        display: block;
+        width: 100%;
+        height: 4px;
+        background-color: var(--colorterciario);
+        border-radius: 3px;
+    }
+
+    /* Panel lateral negro desplegable */
+    .menu {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 80%;
+        max-width: 320px;
+        height: 100vh;
+        background-color: var(--colorBlack);
+        border-right: 2px solid var(--colorterciario);
+        padding: 80px 30px 30px;
+        transition: left 0.3s ease-in-out;
+        z-index: 10001;
+    }
+
+    .menu.activo {
+        left: 0;
+    }
+
+    .menu ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 28px;
+    }
+
+    .menu a {
+        color: var(--colorterciario);
+        font-size: 1.15rem;
+    }
+
+    /* Botón X azul */
+    .btn-cerrar {
+        display: block;
+        position: absolute;
+        top: 20px;
+        right: 22px;
+        background: transparent;
+        border: none;
+        color: var(--colorterciario);
+        font-size: 42px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    /* Adaptación vertical de Sedes según tu Figma */
+    .principal {
+        padding: 10px 0;
+    }
+
+    .titulo-seccion {
+        padding: 0 15px;
+        margin-bottom: 25px;
+    }
+
+    .titulo-seccion h1 {
+        font-size: 2em;
+    }
+
+    .subtitulo-enlace {
+        font-size: 0.95em;
+        text-decoration: none;
+    }
+
+    .contenido-sede {
+        flex-direction: column;
+        gap: 25px;
+        margin-bottom: 25px;
+    }
+
+    .imagen-k img {
+        width: 230px;
+    }
+
+    .info-sede {
+        background-color: var(--colorterciario);
+        width: 100%;
+        padding: 25px 20px 0 20px;
+    }
+
+    .info-sede h2 {
+        color: var(--colorBlack);
+        font-size: 1.4em;
+        align-self: flex-start;
+        margin-bottom: 18px;
+    }
+
+    .dato-sede {
+        padding-left: 15px;
+    }
+
+    .dato-sede p {
+        font-size: 0.9em;
+    }
+
+    /* Barra blanca COMO LLEGAR de extremo a extremo */
+    .btn-llegar {
+        background-color: var(--colorvar);
+        color: var(--colorterciario);
+        width: calc(100% + 40px);
+        margin-left: -20px;
+        margin-right: -20px;
+        text-align: center;
+        font-size: 1.25em;
+        padding: 14px 10px;
+    }
+
+    .pie-pagina {
+        flex-direction: column;
+        justify-content: center;
+        padding: 30px 20px;
+        margin-top: 10px;
+        border-top: none;
+    }
+
+    .logo-footer {
+        display: none;
+    }
+
+    .redes-sociales {
+        margin-right: 0;
+        gap: 35px;
+    }
 }
