@@ -328,3 +328,40 @@ img {
         font-size: 0.85rem;
     }
 }
+
+/* BOTÓN HAMBURGUESA: oculto en pantallas grandes */
+.hamburguesa {
+  display: none;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font-size: 32px;
+  line-height: 1;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+/* CELULAR: aparece la hamburguesa y los enlaces se esconden */
+@media (max-width: 768px) {
+  .menu-nav {
+    flex-wrap: wrap;
+  }
+
+  .hamburguesa {
+    display: block;
+    margin-left: auto;
+  }
+
+  .menu-nav a:not(.logo) {
+    display: none;
+    width: 100%;
+    text-align: center;
+    padding: 12px 0;
+    border-top: 1px solid #2e2e2e;
+  }
+
+  /* Al hacer clic, se muestran los enlaces */
+  .menu-nav.abierto a:not(.logo) {
+    display: block;
+  }
+}

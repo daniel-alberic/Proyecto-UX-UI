@@ -34,10 +34,21 @@
   </head>
   <body>
     <header>
-      <nav class="menu-nav">
+      <nav class="menu-nav" id="menu-nav">
         <a href="#" class="logo">
           <img src="image/Logo.jpeg" alt="Logo Kovara Automotriz" />
         </a>
+
+        <!-- BOTÓN HAMBURGUESA (solo se ve en celular) -->
+        <button
+          class="hamburguesa"
+          id="btn-hamburguesa"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
         <a href="Inicio.html">Inicio</a>
         <a href="contactos.html">Contactos</a>
         <a href="fran_marcas.html">Marcas</a>
@@ -228,6 +239,20 @@
       });
 
       buscador.addEventListener("input", filtrar);
+    </script>
+
+    <!-- SCRIPT: abrir y cerrar el menú hamburguesa -->
+    <script>
+      const menuNav = document.getElementById("menu-nav");
+      const btnHamburguesa = document.getElementById("btn-hamburguesa");
+
+      btnHamburguesa.addEventListener("click", () => {
+        const abierto = menuNav.classList.toggle("abierto");
+        btnHamburguesa.setAttribute("aria-expanded", abierto);
+        btnHamburguesa.innerHTML = abierto
+          ? '<i class="bi bi-x-lg"></i>'
+          : '<i class="bi bi-list"></i>';
+      });
     </script>
   </body>
 </html>
